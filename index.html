@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 提效硬件产品经理 PRD 撰写</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .slide {
+            width: 1280px;
+            height: 720px;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            page-break-after: always;
+            break-after: page;
+        }
+        @media print {
+            .slide {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #00f5ff 0%, #b026ff 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .circuit-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 L30 10 L30 30 M70 10 L90 10 L90 30 M10 90 L30 90 L30 70 M70 90 L90 90 L90 70' stroke='rgba(0,245,255,0.1)' fill='none' stroke-width='1'/%3E%3C/svg%3E");
+        }
+        .glow {
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3), 0 0 40px rgba(176, 38, 255, 0.2);
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 245, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 3px solid #00f5ff;
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-family: 'JetBrains Mono', monospace;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00f5ff, #b026ff);
+            transition: width 0.3s ease;
+        }
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0,245,255,0.2), rgba(176,38,255,0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .workflow-line {
+            position: absolute;
+            background: linear-gradient(90deg, #00f5ff, #b026ff);
+            height: 2px;
+            opacity: 0.3;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-black">
+
+    <!-- Slide 1: 封面 -->
+    <div class="slide grid-bg circuit-pattern flex flex-col justify-center items-center relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-pink-900/20"></div>
+        <div class="floating relative z-10 text-center">
+            <div class="text-6xl mb-4">🚀</div>
+            <h1 class="text-7xl font-black mb-6 tracking-tight">
+                <span class="gradient-text">AI 提效硬件产品经理</span>
+            </h1>
+            <h2 class="text-4xl font-light text-gray-300 mb-8">PRD 撰写工具与方法论</h2>
+            <div class="flex items-center justify-center gap-4 text-lg text-gray-400">
+                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">毫米波雷达</span>
+                <span class="text-2xl">×</span>
+                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">蓝牙 CS</span>
+                <span class="text-2xl">×</span>
+                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">Matter 协议</span>
+            </div>
+        </div>
+        <div class="absolute bottom-12 left-12 text-sm text-gray-500">
+            <p>Speaker: 小小铭 Makerming</p>
+            <p>Product Manager @ Aqara</p>
+        </div>
+        <div class="slide-number">01 / 12</div>
+        <div class="progress-bar" style="width: 8.33%"></div>
+    </div>
+
+    <!-- Slide 2: 目录 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-5xl font-bold mb-12 gradient-text">目录 Overview</h2>
+        <div class="grid grid-cols-2 gap-8 flex-1">
+            <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer">
+                <div class="text-4xl group-hover:scale-110 transition-transform">📊</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">现状痛点分析</h3>
+                    <p class="text-gray-400">硬件 PRD 的特殊挑战</p>
+                </div>
+            </div>
+            <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer">
+                <div class="text-4xl group-hover:scale-110 transition-transform">🤖</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">AI 工具矩阵</h3>
+                    <p class="text-gray-400">从生成到协作的全栈方案</p>
+                </div>
+            </div>
+            <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer">
+                <div class="text-4xl group-hover:scale-110 transition-transform">⚡</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">提示工程方法论</h3>
+                    <p class="text-gray-400">结构化 Prompt 设计框架</p>
+                </div>
+            </div>
+            <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer">
+                <div class="text-4xl group-hover:scale-110 transition-transform">🔧</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">硬件场景实战</h3>
+                    <p class="text-gray-400">毫米波雷达 PRD 生成案例</p>
+                </div>
+            </div>
+            <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer col-span-2">
+                <div class="text-4xl group-hover:scale-110 transition-transform">🎯</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">落地实施路线图</h3>
+                    <p class="text-gray-400">从个人提效到团队标准化的演进路径</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">02 / 12</div>
+        <div class="progress-bar" style="width: 16.66%"></div>
+    </div>
+
+    <!-- Slide 3: 现状痛点 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-8 flex items-center gap-4">
+            <span class="text-5xl">😤</span>
+            <span class="gradient-text">硬件产品经理的 PRD 之痛</span>
+        </h2>
+        <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="card p-6 rounded-xl border-l-4 border-red-500">
+                <h3 class="text-xl font-bold mb-3 text-red-400">技术复杂性高</h3>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li>• 射频参数、天线布局、PCB 约束</li>
+                    <li>• 多协议兼容 (Zigbee/Matter/蓝牙)</li>
+                    <li>• 认证合规 (FCC/CE/SRRC)</li>
+                </ul>
+            </div>
+            <div class="card p-6 rounded-xl border-l-4 border-orange-500">
+                <h3 class="text-xl font-bold mb-3 text-orange-400">跨部门协同难</h3>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li>• 硬件/固件/结构/供应链多方对齐</li>
+                    <li>• 模具周期与软件迭代不同步</li>
+                    <li>• 术语体系差异大</li>
+                </ul>
+            </div>
+            <div class="card p-6 rounded-xl border-l-4 border-yellow-500">
+                <h3 class="text-xl font-bold mb-3 text-yellow-400">变更成本极高</h3>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li>• 模具修改动辄数十万成本</li>
+                    <li>• 认证测试周期 3-6 个月</li>
+                    <li>• 文档版本混乱导致返工</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card p-8 rounded-2xl bg-gradient-to-r from-red-900/20 to-orange-900/20 border-red-500/30">
+            <h3 class="text-2xl font-bold mb-4 text-white">传统 PRD 撰写耗时分布</h3>
+            <div class="flex items-end gap-4 h-32">
+                <div class="flex-1 bg-red-500/30 rounded-t-lg relative group" style="height: 80%">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold">40%</div>
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs">框架搭建</div>
+                </div>
+                <div class="flex-1 bg-orange-500/30 rounded-t-lg relative group" style="height: 95%">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold">60%</div>
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs">技术细节</div>
+                </div>
+                <div class="flex-1 bg-yellow-500/30 rounded-t-lg relative group" style="height: 60%">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold">30%</div>
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs">评审修改</div>
+                </div>
+                <div class="flex-1 bg-green-500/30 rounded-t-lg relative group" style="height: 45%">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold">20%</div>
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs">对齐沟通</div>
+                </div>
+            </div>
+            <p class="mt-4 text-sm text-gray-400 italic">数据来源：基于硬件 PM 工作流调研估算，平均一份复杂传感器 PRD 需 3-5 天完成初稿</p>
+        </div>
+        <div class="slide-number">03 / 12</div>
+        <div class="progress-bar" style="width: 25%"></div>
+    </div>
+
+    <!-- Slide 4: AI 工具全景图 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">AI 工具全景矩阵</h2>
+        <div class="grid grid-cols-4 gap-4 mb-6">
+            <div class="card p-5 rounded-xl text-center">
+                <div class="tool-icon mx-auto mb-3">📝</div>
+                <h3 class="font-bold mb-1">ChatPRD</h3>
+                <p class="text-xs text-gray-400 mb-2">轻量级 PRD 生成</p>
+                <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">快速初稿</span>
+            </div>
+            <div class="card p-5 rounded-xl text-center">
+                <div class="tool-icon mx-auto mb-3">🎨</div>
+                <h3 class="font-bold mb-1">FigJam AI</h3>
+                <p class="text-xs text-gray-400 mb-2">白板转 PRD</p>
+                <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">协作首选</span>
+            </div>
+            <div class="card p-5 rounded-xl text-center">
+                <div class="tool-icon mx-auto mb-3">🧠</div>
+                <h3 class="font-bold mb-1">PMAI</h3>
+                <p class="text-xs text-gray-400 mb-2">产品经理 AI 助手</p>
+                <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">中文友好</span>
+            </div>
+            <div class="card p-5 rounded-xl text-center">
+                <div class="tool-icon mx-auto mb-3">⚡</div>
+                <h3 class="font-bold mb-1">DeepSeek-R1</h3>
+                <p class="text-xs text-gray-400 mb-2">本地化部署</p>
+                <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">隐私安全</span>
+            </div>
+        </div>
+        
+        <div class="card p-6 rounded-2xl mb-4">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="text-2xl">🏗️</span>
+                硬件 PM 专属工具链
+            </h3>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="space-y-2">
+                    <h4 class="font-bold text-cyan-400">文档生成层</h4>
+                    <div class="text-sm space-y-1 text-gray-300">
+                        <div class="flex justify-between"><span>Notion AI</span><span class="text-xs text-gray-500">结构化模板</span></div>
+                        <div class="flex justify-between"><span>Claude 3.5</span><span class="text-xs text-gray-500">长文本理解</span></div>
+                        <div class="flex justify-between"><span>Kimi</span><span class="text-xs text-gray-500">中文场景</span></div>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-purple-400">技术验证层</h4>
+                    <div class="text-sm space-y-1 text-gray-300">
+                        <div class="flex justify-between"><span>Perplexity</span><span class="text-xs text-gray-500">竞品调研</span></div>
+                        <div class="flex justify-between"><span>ChatGPT-4o</span><span class="text-xs text-gray-500">技术方案</span></div>
+                        <div class="flex justify-between"><span>Mermaid</span><span class="text-xs text-gray-500">流程图生成</span></div>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-pink-400">协作交付层</h4>
+                    <div class="text-sm space-y-1 text-gray-300">
+                        <div class="flex justify-between"><span>Taskade</span><span class="text-xs text-gray-500">自动化工作流</span></div>
+                        <div class="flex justify-between"><span>Copilot4DevOps</span><span class="text-xs text-gray-500">需求转 Jira</span></div>
+                        <div class="flex justify-between"><span>Beam AI</span><span class="text-xs text-gray-500">Agent 工作流</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <div class="card flex-1 p-4 rounded-xl border border-cyan-500/30">
+                <p class="text-sm text-cyan-400 font-bold mb-1">推荐组合 1：快速验证流</p>
+                <p class="text-xs text-gray-400">ChatPRD 生成初稿 → Kimi 优化中文 → Notion 协作评审</p>
+            </div>
+            <div class="card flex-1 p-4 rounded-xl border border-purple-500/30">
+                <p class="text-sm text-purple-400 font-bold mb-1">推荐组合 2：深度技术流</p>
+                <p class="text-xs text-gray-400">DeepSeek 本地部署 → Perplexity 调研 → Claude 技术方案</p>
+            </div>
+        </div>
+        <div class="slide-number">04 / 12</div>
+        <div class="progress-bar" style="width: 33.33%"></div>
+    </div>
+
+    <!-- Slide 5: 提示工程方法论 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-6 gradient-text">提示工程方法论：结构化 Prompt 框架</h2>
+        
+        <div class="grid grid-cols-2 gap-8 h-full">
+            <div class="space-y-4">
+                <div class="card p-5 rounded-xl">
+                    <h3 class="text-lg font-bold mb-3 text-cyan-400">1. RICE 上下文框架</h3>
+                    <div class="code-block p-3 rounded text-xs space-y-1 text-gray-300">
+                        <div><span class="text-cyan-400">Role:</span> 硬件传感器产品经理</div>
+                        <div><span class="text-purple-400">Input:</span> 毫米波雷达 FP300 规格书</div>
+                        <div><span class="text-pink-400">Context:</span> 智能家居存在检测场景</div>
+                        <div><span class="text-yellow-400">Expectation:</span> 输出 Matter 协议兼容的 PRD</div>
+                    </div>
+                </div>
+                
+                <div class="card p-5 rounded-xl">
+                    <h3 class="text-lg font-bold mb-3 text-purple-400">2. 硬件专用约束模板</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><b>物理约束：</b>尺寸限制、安装方式、散热要求</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><b>电气约束：</b>功耗预算、供电方式、接口类型</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><b>射频约束：</b>频段合规、天线布局、干扰规避</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><b>认证约束：</b>目标市场、认证预检、法规版本</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card p-6 rounded-2xl bg-black/30">
+                <h3 class="text-lg font-bold mb-4 text-white flex items-center gap-2">
+                    <span class="text-2xl">🎯</span>
+                    完整 Prompt 示例
+                </h3>
+                <div class="code-block p-4 rounded-lg text-xs leading-relaxed text-gray-300 overflow-y-auto max-h-80">
+<div class="text-gray-500"># 角色定义</div>
+你是一位资深的智能家居硬件产品经理，专注于毫米波雷达传感器产品规划。精通 60GHz 雷达技术规格、Matter 协议标准及苹果 HomeKit 生态集成。
+
+<div class="text-gray-500 mt-2"># 任务描述</div>
+请基于以下输入信息，生成一份完整的 PRD（Product Requirements Document）：
+
+<div class="text-gray-500 mt-2"># 输入信息</div>
+- 产品名称：FP300 多目标存在传感器
+- 核心功能：多目标定位（最多 5 人）、人数统计、行走距离统计
+- 技术平台：Aqara 自有雷达芯片 + Matter over Thread
+- 目标市场：欧美高端智能家居市场（B 端 + C 端）
+
+<div class="text-gray-500 mt-2"># 输出要求</div>
+1. 遵循标准 PRD 结构（背景/目标/范围/需求/验收标准）
+2. 包含硬件特有的约束章节（射频/结构/认证）
+3. 提供中英文双语版本的关键章节
+4. 生成功能优先级矩阵（MoSCoW 方法）
+5. 输出格式：Markdown，支持直接导入 Notion
+
+<div class="text-gray-500 mt-2"># 特殊指令</div>
+- 在"技术风险"章节重点分析 GDPR 隐私合规风险
+- 用户故事需包含 B 端场景（智慧办公）和 C 端场景（居家养老）
+- 验收标准必须量化（如：定位精度 ±30cm，响应延迟 < 1s）
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">05 / 12</div>
+        <div class="progress-bar" style="width: 41.66%"></div>
+    </div>
+
+    <!-- Slide 6: 硬件 PRD 生成工作流 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">四步 AI 工作流：从概念到交付</h2>
+        
+        <div class="relative flex-1 flex items-center">
+            <!-- 连接线 -->
+            <div class="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 transform -translate-y-1/2"></div>
+            
+            <div class="grid grid-cols-4 gap-6 w-full relative z-10">
+                <!-- Step 1 -->
+                <div class="card p-6 rounded-2xl bg-gradient-to-b from-cyan-900/40 to-transparent border-cyan-500/50">
+                    <div class="w-12 h-12 rounded-full bg-cyan-500 text-black font-bold text-xl flex items-center justify-center mb-4 mx-auto">1</div>
+                    <h3 class="text-xl font-bold text-center mb-3 text-cyan-400">需求输入</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>• 语音/文字描述产品想法</li>
+                        <li>• 上传竞品分析报告</li>
+                        <li>• 粘贴技术规格草稿</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-black/30 rounded text-xs text-cyan-300">
+                        工具：ChatGPT Voice / Kimi 浏览器插件
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card p-6 rounded-2xl bg-gradient-to-b from-purple-900/40 to-transparent border-purple-500/50">
+                    <div class="w-12 h-12 rounded-full bg-purple-500 text-black font-bold text-xl flex items-center justify-center mb-4 mx-auto">2</div>
+                    <h3 class="text-xl font-bold text-center mb-3 text-purple-400">结构生成</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>• AI 解析并补全信息缺口</li>
+                        <li>• 自动生成标准章节</li>
+                        <li>• 创建用户故事与验收标准</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-black/30 rounded text-xs text-purple-300">
+                        工具：Claude 3.5 / DeepSeek-R1 / PMAI
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="card p-6 rounded-2xl bg-gradient-to-b from-pink-900/40 to-transparent border-pink-500/50">
+                    <div class="w-12 h-12 rounded-full bg-pink-500 text-black font-bold text-xl flex items-center justify-center mb-4 mx-auto">3</div>
+                    <h3 class="text-xl font-bold text-center mb-3 text-pink-400">技术深化</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>• 补充硬件约束条件</li>
+                        <li>• 生成技术架构图</li>
+                        <li>• 风险评估与缓解方案</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-black/30 rounded text-xs text-pink-300">
+                        工具：Perplexity / Mermaid / Notion AI
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="card p-6 rounded-2xl bg-gradient-to-b from-green-900/40 to-transparent border-green-500/50">
+                    <div class="w-12 h-12 rounded-full bg-green-500 text-black font-bold text-xl flex items-center justify-center mb-4 mx-auto">4</div>
+                    <h3 class="text-xl font-bold text-center mb-3 text-green-400">协作交付</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>• 同步至项目管理工具</li>
+                        <li>• 生成评审检查清单</li>
+                        <li>• 版本控制与变更追踪</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-black/30 rounded text-xs text-green-300">
+                        工具：Copilot4DevOps / Jira / Confluence
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 card p-4 rounded-xl bg-yellow-500/10 border-yellow-500/30 flex items-center gap-4">
+            <span class="text-3xl">💡</span>
+            <div>
+                <p class="font-bold text-yellow-400">关键提示：人机协作原则</p>
+                <p class="text-sm text-gray-300">AI 负责"Draft 0"（初稿生成）和"Polish"（润色优化），PM 负责"Review"（专业校验）和"Decision"（关键决策）</p>
+            </div>
+        </div>
+        <div class="slide-number">06 / 12</div>
+        <div class="progress-bar" style="width: 50%"></div>
+    </div>
+
+    <!-- Slide 7: 实战案例 - FP300 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-6 gradient-text">实战案例：FP300 毫米波雷达 PRD 生成</h2>
+        
+        <div class="grid grid-cols-5 gap-6 h-full">
+            <!-- 左侧：输入与过程 -->
+            <div class="col-span-2 space-y-4">
+                <div class="card p-5 rounded-xl">
+                    <h3 class="font-bold text-cyan-400 mb-3">原始输入（会议录音转录）</h3>
+                    <div class="bg-black/40 p-3 rounded text-xs text-gray-400 space-y-2">
+                        <p>"我们需要一个高端的存在传感器，支持多目标跟踪，主要是针对智慧办公场景..."</p>
+                        <p>"技术上是 60GHz，要支持 Matter，苹果那边也要能接入..."</p>
+                        <p>"尺寸不能太大，大概名片盒大小，可以吸顶或者墙装..."</p>
+                    </div>
+                </div>
+
+                <div class="card p-5 rounded-xl">
+                    <h3 class="font-bold text-purple-400 mb-3">AI 处理流程</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs">1</span>
+                            <span class="text-gray-300">语音转文字（Whisper）</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">2</span>
+                            <span class="text-gray-300">关键信息提取（Claude）</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-6 h-6 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-xs">3</span>
+                            <span class="text-gray-300">PRD 框架生成（PMAI）</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-6 h-6 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-xs">4</span>
+                            <span class="text-gray-300">技术细节补全（Perplexity）</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-4 rounded-xl bg-green-500/10 border-green-500/30">
+                    <p class="text-sm text-green-400 font-bold mb-1">效率提升</p>
+                    <p class="text-2xl font-bold text-white">3 天 → 4 小时</p>
+                    <p class="text-xs text-gray-400">初稿生成时间缩短 85%</p>
+                </div>
+            </div>
+
+            <!-- 右侧：输出示例 -->
+            <div class="col-span-3 card p-6 rounded-2xl bg-black/20">
+                <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+                    <span class="text-xl">📄</span>
+                    生成的 PRD 结构预览
+                </h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg border-l-4 border-cyan-500">
+                        <span class="text-cyan-400 font-mono">01</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">文档概览 / Document Overview</p>
+                            <p class="text-xs text-gray-500">版本历史 | 术语表 | 参考文档</p>
+                        </div>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">AI 生成</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg border-l-4 border-purple-500">
+                        <span class="text-purple-400 font-mono">02</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">背景与目标 / Background</p>
+                            <p class="text-xs text-gray-500">市场洞察 | 用户痛点 | 业务目标</p>
+                        </div>
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">AI 生成</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg border-l-4 border-pink-500">
+                        <span class="text-pink-400 font-mono">03</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">产品范围 / Scope</p>
+                            <p class="text-xs text-gray-500">In-Scope: 多目标定位、人数统计、Matter 协议</p>
+                            <p class="text-xs text-gray-500">Out-of-Scope: 手势识别、健康监测</p>
+                        </div>
+                        <span class="text-xs bg-pink-500/20 text-pink-400 px-2 py-1 rounded">AI+人工</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg border-l-4 border-yellow-500">
+                        <span class="text-yellow-400 font-mono">04</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">硬件约束 / Hardware Constraints</p>
+                            <p class="text-xs text-gray-500">射频: 60-64GHz, EIRP < 13dBm (FCC)</p>
+                            <p class="text-xs text-gray-500">结构: 85×55×25mm, IP20, 吸顶/墙装</p>
+                        </div>
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">需人工校验</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg border-l-4 border-green-500">
+                        <span class="text-green-400 font-mono">05</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">功能需求 / Functional Req.</p>
+                            <p class="text-xs text-gray-500">用户故事 + 验收标准（量化指标）</p>
+                        </div>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">AI 生成</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">07 / 12</div>
+        <div class="progress-bar" style="width: 58.33%"></div>
+    </div>
+
+    <!-- Slide 8: 硬件专用技巧 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">硬件 PRD 的 AI 增强技巧</h2>
+        
+        <div class="grid grid-cols-3 gap-6 mb-6">
+            <div class="card p-6 rounded-2xl group hover:border-cyan-500/50 transition-colors">
+                <div class="text-3xl mb-4 group-hover:scale-110 transition-transform">📐</div>
+                <h3 class="text-xl font-bold mb-3 text-cyan-400">约束条件编码</h3>
+                <p class="text-sm text-gray-300 mb-3">将硬件约束转化为 AI 可理解的结构化标签</p>
+                <div class="code-block p-3 rounded text-xs text-gray-400">
+[射频约束:FCC-15.255]
+[功耗约束:待机<1W]
+[尺寸约束:L<100mm]
+                </div>
+            </div>
+
+            <div class="card p-6 rounded-2xl group hover:border-purple-500/50 transition-colors">
+                <div class="text-3xl mb-4 group-hover:scale-110 transition-transform">🔍</div>
+                <h3 class="text-xl font-bold mb-3 text-purple-400">竞品自动对标</h3>
+                <p class="text-sm text-gray-300 mb-3">利用 Perplexity 实时抓取竞品规格</p>
+                <div class="code-block p-3 rounded text-xs text-gray-400">
+Prompt: "对比 Aqara FP2 vs 
+Presence Sensor 4 的射频参数、
+检测距离、目标数限制，
+输出对比表格"
+                </div>
+            </div>
+
+            <div class="card p-6 rounded-2xl group hover:border-pink-500/50 transition-colors">
+                <div class="text-3xl mb-4 group-hover:scale-110 transition-transform">⚖️</div>
+                <h3 class="text-xl font-bold mb-3 text-pink-400">合规风险预判</h3>
+                <p class="text-sm text-gray-300 mb-3">AI 辅助法规符合性预检</p>
+                <div class="code-block p-3 rounded text-xs text-gray-400">
+Prompt: "基于 GDPR 第5条，
+分析毫米波雷达存储轨迹
+数据的合规风险，列出缓解措施"
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-6 rounded-2xl bg-gradient-to-r from-gray-900 to-gray-800">
+            <h3 class="text-xl font-bold mb-4 text-white">硬件 PRD 质量检查清单（AI 辅助版）</h3>
+            <div class="grid grid-cols-4 gap-4 text-sm">
+                <div class="space-y-2">
+                    <h4 class="font-bold text-cyan-400 border-b border-cyan-500/30 pb-2">技术完整性</h4>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-cyan-500"> 射频参数明确
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-cyan-500"> 功耗预算分级
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-cyan-500"> 接口定义完整
+                    </label>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-purple-400 border-b border-purple-500/30 pb-2">可制造性</h4>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-purple-500"> 模具分型说明
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-purple-500"> 关键公差标注
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-purple-500"> 组装工艺要求
+                    </label>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-pink-400 border-b border-pink-500/30 pb-2">合规认证</h4>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-pink-500"> 目标市场法规
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-pink-500"> 无线认证预检
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-pink-500"> 隐私合规评估
+                    </label>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-green-400 border-b border-green-500/30 pb-2">供应链</h4>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-green-500"> 关键器件选型
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-green-500"> 替代方案说明
+                    </label>
+                    <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                        <input type="checkbox" class="accent-green-500"> 成本预估区间
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">08 / 12</div>
+        <div class="progress-bar" style="width: 66.66%"></div>
+    </div>
+
+    <!-- Slide 9: 团队协作与标准化 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-6 gradient-text">从个人提效到团队标准化</h2>
+        
+        <div class="flex gap-8 h-full">
+            <div class="flex-1 space-y-4">
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-4 text-cyan-400">团队知识库构建</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <span class="text-2xl">📚</span>
+                            <div>
+                                <p class="font-bold text-white">历史 PRD 向量库</p>
+                                <p class="text-xs text-gray-400">将过往项目文档 embedding 化，支持语义检索</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <span class="text-2xl">🏷️</span>
+                            <div>
+                                <p class="font-bold text-white">术语标准化词典</p>
+                                <p class="text-xs text-gray-400">统一硬件/软件/设计部门术语体系</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <span class="text-2xl">🎨</span>
+                            <div>
+                                <p class="font-bold text-white">模板市场</p>
+                                <p class="text-xs text-gray-400">按产品类型（传感器/开关/网关）分类的 PRD 模板</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-4 text-purple-400">AI 评审助手</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-400">▸</span>
+                            <span>自动检查需求完整性（是否遗漏 NFR）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-400">▸</span>
+                            <span>识别模糊描述（"快速响应" → 量化建议）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-400">▸</span>
+                            <span>一致性校验（术语前后统一）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-400">▸</span>
+                            <span>风险预警（基于历史项目数据）</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex-1 card p-6 rounded-2xl bg-gradient-to-b from-gray-900 to-black">
+                <h3 class="text-xl font-bold mb-6 text-white">AI 辅助的 PRD 评审流程</h3>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm font-bold">1</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">自动预审</p>
+                            <p class="text-xs text-gray-400 mb-2">AI 检查格式、完整性、基础逻辑错误</p>
+                            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-cyan-500 w-3/4"></div>
+                            </div>
+                            <p class="text-xs text-cyan-400 mt-1">耗时：5 分钟</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-sm font-bold">2</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">专家复核</p>
+                            <p class="text-xs text-gray-400 mb-2">硬件/固件/设计负责人重点评审技术章节</p>
+                            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-purple-500 w-1/2"></div>
+                            </div>
+                            <p class="text-xs text-purple-400 mt-1">耗时：2 小时（原 4 小时）</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-sm font-bold">3</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">智能修订</p>
+                            <p class="text-xs text-gray-400 mb-2">AI 辅助整合评审意见，生成修订对比</p>
+                            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-pink-500 w-4/5"></div>
+                            </div>
+                            <p class="text-xs text-pink-400 mt-1">耗时：30 分钟（原 2 小时）</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-sm font-bold">4</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-white">自动分发</p>
+                            <p class="text-xs text-gray-400 mb-2">同步至 Jira/Confluence，生成任务卡片</p>
+                            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-green-500 w-full"></div>
+                            </div>
+                            <p class="text-xs text-green-400 mt-1">耗时：即时</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-green-500/10 rounded-lg border border-green-500/30 text-center">
+                    <p class="text-sm text-gray-400">整体评审周期缩短</p>
+                    <p class="text-3xl font-bold text-green-400">60-70%</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">09 / 12</div>
+        <div class="progress-bar" style="width: 75%"></div>
+    </div>
+
+    <!-- Slide 10: 落地路线图 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">落地实施路线图</h2>
+        
+        <div class="relative flex-1">
+            <!-- 时间轴 -->
+            <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-500 via-purple-500 to-pink-500 transform -translate-x-1/2"></div>
+            
+            <div class="grid grid-cols-2 gap-8 h-full">
+                <!-- 左侧 -->
+                <div class="space-y-8 text-right pr-8">
+                    <div class="card p-5 rounded-xl relative">
+                        <div class="absolute -right-12 top-1/2 w-6 h-6 rounded-full bg-cyan-500 transform -translate-y-1/2 z-10"></div>
+                        <h3 class="font-bold text-cyan-400 mb-2">Week 1-2: 个人试点</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>选择 1-2 个低风险项目试用 AI 生成 PRD</li>
+                            <li>建立个人 Prompt 库（按产品类型分类）</li>
+                            <li>对比传统方式与 AI 辅助的效率差异</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-5 rounded-xl relative mt-16">
+                        <div class="absolute -right-12 top-1/2 w-6 h-6 rounded-full bg-purple-500 transform -translate-y-1/2 z-10"></div>
+                        <h3 class="font-bold text-purple-400 mb-2">Month 2-3: 团队推广</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>制定团队 Prompt 规范与审查标准</li>
+                            <li>建立共享模板库（Notion/Confluence）</li>
+                            <li>培训：提示工程技巧 + 人工校验要点</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 右侧 -->
+                <div class="space-y-8 pl-8 pt-16">
+                    <div class="card p-5 rounded-xl relative">
+                        <div class="absolute -left-12 top-1/2 w-6 h-6 rounded-full bg-pink-500 transform -translate-y-1/2 z-10"></div>
+                        <h3 class="font-bold text-pink-400 mb-2">Month 4-6: 流程固化</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>集成 AI 工具到现有工作流（Jira/飞书）</li>
+                            <li>建立 AI 生成内容的版本控制规范</li>
+                            <li>设立"AI 审查员"角色（轮值）</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-5 rounded-xl relative mt-16">
+                        <div class="absolute -left-12 top-1/2 w-6 h-6 rounded-full bg-green-500 transform -translate-y-1/2 z-10"></div>
+                        <h3 class="font-bold text-green-400 mb-2">Month 6+: 智能化升级</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>构建产品知识图谱（RAG 增强生成）</li>
+                            <li>自动化需求追踪（PRD ↔ Jira 双向同步）</li>
+                            <li>预测性风险分析（基于历史数据）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 flex gap-4">
+            <div class="card flex-1 p-4 rounded-xl bg-red-500/10 border-red-500/30">
+                <p class="text-sm font-bold text-red-400 mb-1">⚠️ 风险预警</p>
+                <p class="text-xs text-gray-300">避免过度依赖 AI 生成技术规格，关键射频参数、认证要求必须人工复核</p>
+            </div>
+            <div class="card flex-1 p-4 rounded-xl bg-yellow-500/10 border-yellow-500/30">
+                <p class="text-sm font-bold text-yellow-400 mb-1">💡 成功关键</p>
+                <p class="text-xs text-gray-300">建立"AI 初稿 → 专家精修 → 团队评审"的三层质量控制机制</p>
+            </div>
+        </div>
+        <div class="slide-number">10 / 12</div>
+        <div class="progress-bar" style="width: 83.33%"></div>
+    </div>
+
+    <!-- Slide 11: 工具推荐与资源 -->
+    <div class="slide grid-bg flex flex-col p-16 relative">
+        <h2 class="text-4xl font-bold mb-6 gradient-text">推荐工具栈与学习资源</h2>
+        
+        <div class="grid grid-cols-3 gap-6 mb-6">
+            <div class="card p-5 rounded-xl">
+                <h3 class="font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                    <span class="text-xl">🚀</span>
+                    快速启动包
+                </h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">ChatPRD</span>
+                        <span class="text-xs text-cyan-400">免费试用</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Notion AI</span>
+                        <span class="text-xs text-cyan-400">$10/月</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Kimi 浏览器插件</span>
+                        <span class="text-xs text-cyan-400">免费</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-5 rounded-xl">
+                <h3 class="font-bold text-purple-400 mb-3 flex items-center gap-2">
+                    <span class="text-xl">⚡</span>
+                    专业进阶包
+                </h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Claude 3.5 Pro</span>
+                        <span class="text-xs text-purple-400">$20/月</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Perplexity Pro</span>
+                        <span class="text-xs text-purple-400">$20/月</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">DeepSeek 本地部署</span>
+                        <span class="text-xs text-purple-400">开源免费</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-5 rounded-xl">
+                <h3 class="font-bold text-pink-400 mb-3 flex items-center gap-2">
+                    <span class="text-xl">🏢</span>
+                    企业协作包
+                </h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Copilot4DevOps</span>
+                        <span class="text-xs text-pink-400">企业询价</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Beam AI Agent</span>
+                        <span class="text-xs text-pink-400">企业级</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded">
+                        <span class="text-gray-300">Taskade AI</span>
+                        <span class="text-xs text-pink-400">团队版</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-6 rounded-2xl">
+            <h3 class="text-xl font-bold mb-4 text-white">推荐学习资源</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="space-y-2">
+                    <h4 class="font-bold text-cyan-400">提示工程</h4>
+                    <ul class="space-y-1 text-gray-300">
+                        <li>• OpenAI Prompt Engineering Guide [^24^]</li>
+                        <li>• WaytoAGI 产品经理 AI 应用合集 [^28^]</li>
+                        <li>• ElemarJR 的交互式 PRD Prompt 模板 [^38^]</li>
+                    </ul>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-purple-400">硬件产品管理</h4>
+                    <ul class="space-y-1 text-gray-300">
+                        <li>• GitHub: AI Product Requirement Document 工作流 [^26^]</li>
+                        <li>• GitHub: PRD Automation Pipeline [^33^]</li>
+                        <li>• 人人都是产品经理：AI 融合硬件方法论 [^35^]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 card p-4 rounded-xl bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border-cyan-500/30 flex items-center gap-4">
+            <span class="text-3xl">🎯</span>
+            <div>
+                <p class="font-bold text-white">给你的建议</p>
+                <p class="text-sm text-gray-300">从明天开始，尝试用 AI 生成现有项目的 PRD 框架，对比传统方式的差异，逐步建立适合自己的提示词库。</p>
+            </div>
+        </div>
+        <div class="slide-number">11 / 12</div>
+        <div class="progress-bar" style="width: 91.66%"></div>
+    </div>
+
+    <!-- Slide 12: 结束页 -->
+    <div class="slide grid-bg circuit-pattern flex flex-col justify-center items-center relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 via-purple-900/20 to-pink-900/20"></div>
+        
+        <div class="relative z-10 text-center">
+            <div class="text-6xl mb-6 floating">🚀</div>
+            <h1 class="text-6xl font-black mb-6">
+                <span class="gradient-text">开始你的 AI 提效之旅</span>
+            </h1>
+            <p class="text-2xl text-gray-400 mb-8">让 AI 处理重复劳动，你专注于产品洞察</p>
+            
+            <div class="flex gap-6 justify-center mb-12">
+                <div class="card px-6 py-3 rounded-full text-sm">
+                    <span class="text-cyan-400">效率提升</span>
+                    <span class="text-white ml-2">60-85%</span>
+                </div>
+                <div class="card px-6 py-3 rounded-full text-sm">
+                    <span class="text-purple-400">文档质量</span>
+                    <span class="text-white ml-2">标准化 ↑</span>
+                </div>
+                <div class="card px-6 py-3 rounded-full text-sm">
+                    <span class="text-pink-400">创新时间</span>
+                    <span class="text-white ml-2">+40%</span>
+                </div>
+            </div>
+
+            <div class="text-gray-500 text-sm">
+                <p>小小铭 Makerming | Product Manager @ Aqara</p>
+                <p class="mt-2">联系方式：wym627@qq.com</p>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <p class="text-xs text-gray-600">AI 辅助制作 · 2026</p>
+        </div>
+        <div class="slide-number">12 / 12</div>
+        <div class="progress-bar" style="width: 100%"></div>
+    </div>
+
+    <script>
+        // 添加键盘导航
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+                slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                currentSlide = Math.max(currentSlide - 1, 0);
+                slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // 打印提示
+        console.log('提示：按方向键或空格键可切换幻灯片，Ctrl+P 可打印为 PDF');
+    </script>
+</body>
+</html>
