@@ -126,11 +126,11 @@
             </h1>
             <h2 class="text-4xl font-light text-gray-300 mb-8">PRD 撰写工具与方法论</h2>
             <div class="flex items-center justify-center gap-4 text-lg text-gray-400">
-                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">毫米波雷达</span>
+                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">AI 驱动</span>
                 <span class="text-2xl">×</span>
-                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">蓝牙 CS</span>
+                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">结构化方法</span>
                 <span class="text-2xl">×</span>
-                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">Matter 协议</span>
+                <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10">实战落地</span>
             </div>
         </div>
         <div class="absolute bottom-12 left-12 text-sm text-gray-500">
@@ -170,7 +170,7 @@
                 <div class="text-4xl group-hover:scale-110 transition-transform">🔧</div>
                 <div>
                     <h3 class="text-2xl font-bold mb-2">硬件场景实战</h3>
-                    <p class="text-gray-400">毫米波雷达 PRD 生成案例</p>
+                    <p class="text-gray-400">智能家居传感器 PRD 生成案例</p>
                 </div>
             </div>
             <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer col-span-2">
@@ -196,7 +196,7 @@
                 <h3 class="text-xl font-bold mb-3 text-red-400">技术复杂性高</h3>
                 <ul class="space-y-2 text-sm text-gray-300">
                     <li>• 射频参数、天线布局、PCB 约束</li>
-                    <li>• 多协议兼容 (Zigbee/Matter/蓝牙)</li>
+                    <li>• 多协议兼容 (Zigbee/Wi-Fi/蓝牙)</li>
                     <li>• 认证合规 (FCC/CE/SRRC)</li>
                 </ul>
             </div>
@@ -330,9 +330,9 @@
                     <h3 class="text-lg font-bold mb-3 text-cyan-400">1. RICE 上下文框架</h3>
                     <div class="code-block p-3 rounded text-xs space-y-1 text-gray-300">
                         <div><span class="text-cyan-400">Role:</span> 硬件传感器产品经理</div>
-                        <div><span class="text-purple-400">Input:</span> 毫米波雷达 PR330P 规格书</div>
-                        <div><span class="text-pink-400">Context:</span> 智能家居存在检测场景</div>
-                        <div><span class="text-yellow-400">Expectation:</span> 输出 Matter 协议兼容的 PRD</div>
+                        <div><span class="text-purple-400">Input:</span> 智能温湿度传感器产品规格</div>
+                        <div><span class="text-pink-400">Context:</span> 智能家居环境监测场景</div>
+                        <div><span class="text-yellow-400">Expectation:</span> 输出 Zigbee/Wi-Fi 双模协议兼容的 PRD</div>
                     </div>
                 </div>
                 
@@ -366,16 +366,16 @@
                 </h3>
                 <div class="code-block p-4 rounded-lg text-xs leading-relaxed text-gray-300 overflow-y-auto max-h-80">
 <div class="text-gray-500"># 角色定义</div>
-你是一位资深的智能家居硬件产品经理，专注于毫米波雷达传感器产品规划。精通 60GHz 雷达技术规格、Matter 协议标准及苹果 HomeKit 生态集成。
+你是一位资深的智能家居硬件产品经理，专注于环境传感器类产品规划。精通温湿度传感技术、无线通信协议标准及主流智能家居生态集成。
 
 <div class="text-gray-500 mt-2"># 任务描述</div>
 请基于以下输入信息，生成一份完整的 PRD（Product Requirements Document）：
 
 <div class="text-gray-500 mt-2"># 输入信息</div>
-- 产品名称：多目标存在传感器
-- 核心功能：多目标定位（最多 5 人）、人数统计、行走距离统计
-- 技术平台：雷达芯片 + Matter over Thread
-- 目标市场：欧美高端智能家居市场（B 端 + C 端）
+- 产品名称：智能温湿度传感器 Pro
+- 核心功能：实时温湿度监测、历史数据记录、智能联动触发、异常告警推送
+- 技术平台：高精度传感芯片 + Zigbee/Wi-Fi 双模通信
+- 目标市场：国内及亚太智能家居市场（C 端 + 小 B 端）
 
 <div class="text-gray-500 mt-2"># 输出要求</div>
 1. 遵循标准 PRD 结构（背景/目标/范围/需求/验收标准）
@@ -473,9 +473,9 @@
         <div class="progress-bar" style="width: 50%"></div>
     </div>
 
-    <!-- Slide 7: 实战案例 - PR330P -->
+    <!-- Slide 7: 实战案例 - 智能温湿度传感器 -->
     <div class="slide grid-bg flex flex-col p-16 relative">
-        <h2 class="text-4xl font-bold mb-6 gradient-text">实战案例：PR330P 毫米波雷达 PRD 生成</h2>
+        <h2 class="text-4xl font-bold mb-6 gradient-text">实战案例：智能温湿度传感器 PRD 生成</h2>
         
         <div class="grid grid-cols-5 gap-6 h-full">
             <!-- 左侧：输入与过程 -->
@@ -483,9 +483,9 @@
                 <div class="card p-5 rounded-xl">
                     <h3 class="font-bold text-cyan-400 mb-3">原始输入（会议录音转录）</h3>
                     <div class="bg-black/40 p-3 rounded text-xs text-gray-400 space-y-2">
-                        <p>"我们需要一个高端的存在传感器，支持多目标跟踪，主要是针对智慧办公场景..."</p>
-                        <p>"技术上是 60GHz，要支持 Matter，苹果那边也要能接入..."</p>
-                        <p>"尺寸不能太大，大概名片盒大小，可以吸顶或者墙装..."</p>
+                        <p>"我们需要一个高精度的温湿度传感器，支持历史数据趋势分析，主要是针对智慧家庭场景..."</p>
+                        <p>"技术上要支持 Zigbee 和 Wi-Fi 双模，能接入主流智能家居平台..."</p>
+                        <p>"尺寸要小巧美观，大概火柴盒大小，可以桌面摆放或者墙贴安装..."</p>
                     </div>
                 </div>
 
@@ -547,8 +547,8 @@
                         <span class="text-pink-400 font-mono">03</span>
                         <div class="flex-1">
                             <p class="font-bold text-white">产品范围 / Scope</p>
-                            <p class="text-xs text-gray-500">In-Scope: 多目标定位、人数统计、Matter 协议</p>
-                            <p class="text-xs text-gray-500">Out-of-Scope: 手势识别、健康监测</p>
+                            <p class="text-xs text-gray-500">In-Scope: 温湿度监测、历史趋势、智能联动、双模通信</p>
+                            <p class="text-xs text-gray-500">Out-of-Scope: 空气质量检测、人体存在感应</p>
                         </div>
                         <span class="text-xs bg-pink-500/20 text-pink-400 px-2 py-1 rounded">AI+人工</span>
                     </div>
@@ -557,8 +557,8 @@
                         <span class="text-yellow-400 font-mono">04</span>
                         <div class="flex-1">
                             <p class="font-bold text-white">硬件约束 / Hardware Constraints</p>
-                            <p class="text-xs text-gray-500">射频: 60-64GHz, EIRP < 13dBm (FCC)</p>
-                            <p class="text-xs text-gray-500">结构: 85×55×25mm, IP20, 吸顶/墙装</p>
+                            <p class="text-xs text-gray-500">无线: 2.4GHz Zigbee + 2.4GHz Wi-Fi, 发射功率 < 20dBm</p>
+                            <p class="text-xs text-gray-500">结构: 55×55×18mm, IP20, 桌面/墙贴</p>
                         </div>
                         <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">需人工校验</span>
                     </div>
@@ -611,7 +611,7 @@ Prompt: "对比 FP2 vs FP400 的射频参数、
                 <p class="text-sm text-gray-300 mb-3">AI 辅助法规符合性预检</p>
                 <div class="code-block p-3 rounded text-xs text-gray-400">
 Prompt: "基于 GDPR 第5条，
-分析毫米波雷达存储轨迹
+分析传感器采集的用户行为
 数据的合规风险，列出缓解措施"
                 </div>
             </div>
