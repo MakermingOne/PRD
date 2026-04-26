@@ -12,6 +12,7 @@
             background: #0a0a0a;
             color: #ffffff;
             overflow-x: hidden;
+            padding-left: 220px;
         }
         .slide {
             width: 1280px;
@@ -21,15 +22,99 @@
             overflow: hidden;
             background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
-            page-break-after: always;
-            break-after: page;
+            border-radius: 16px;
         }
         @media print {
+            body {
+                padding-left: 0;
+            }
+            .sidebar {
+                display: none !important;
+            }
             .slide {
                 margin: 0;
                 box-shadow: none;
                 page-break-after: always;
+                border-radius: 0;
             }
+        }
+
+        /* 左侧导航栏 */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 0;
+            overflow-y: auto;
+        }
+        .sidebar-logo {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 16px;
+        }
+        .sidebar-logo h3 {
+            font-size: 14px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00f5ff 0%, #b026ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .sidebar-logo p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 4px;
+        }
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+        }
+        .nav-item {
+            display: block;
+            padding: 10px 20px;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.25s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        .nav-item:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: rgba(0, 245, 255, 0.4);
+        }
+        .nav-item.active {
+            color: #00f5ff;
+            background: rgba(0, 245, 255, 0.06);
+            border-left-color: #00f5ff;
+            font-weight: 500;
+        }
+        .nav-item .nav-num {
+            display: inline-block;
+            width: 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .nav-item.active .nav-num {
+            color: #00f5ff;
+        }
+        .sidebar-footer {
+            padding: 16px 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
         }
         .gradient-text {
             background: linear-gradient(135deg, #00f5ff 0%, #b026ff 50%, #ff006e 100%);
@@ -79,21 +164,19 @@
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-20px); }
         }
-        .slide-number {
-            position: absolute;
-            bottom: 30px;
-            right: 40px;
-            font-family: 'JetBrains Mono', monospace;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 14px;
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
         }
-        .progress-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #00f5ff, #b026ff);
-            transition: width 0.3s ease;
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
         }
         .tool-icon {
             width: 60px;
@@ -116,8 +199,57 @@
 </head>
 <body class="bg-black">
 
+    <!-- 左侧导航栏 -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <h3>AI 提效 PRD</h3>
+            <p>硬件产品经理方法论</p>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-target="section1" onclick="scrollToSection('section1')">
+                <span class="nav-num">01</span>封面
+            </li>
+            <li class="nav-item" data-target="section2" onclick="scrollToSection('section2')">
+                <span class="nav-num">02</span>目录
+            </li>
+            <li class="nav-item" data-target="section3" onclick="scrollToSection('section3')">
+                <span class="nav-num">03</span>现状痛点
+            </li>
+            <li class="nav-item" data-target="section4" onclick="scrollToSection('section4')">
+                <span class="nav-num">04</span>AI 工具矩阵
+            </li>
+            <li class="nav-item" data-target="section5" onclick="scrollToSection('section5')">
+                <span class="nav-num">05</span>提示工程
+            </li>
+            <li class="nav-item" data-target="section6" onclick="scrollToSection('section6')">
+                <span class="nav-num">06</span>四步工作流
+            </li>
+            <li class="nav-item" data-target="section7" onclick="scrollToSection('section7')">
+                <span class="nav-num">07</span>实战案例
+            </li>
+            <li class="nav-item" data-target="section8" onclick="scrollToSection('section8')">
+                <span class="nav-num">08</span>增强技巧
+            </li>
+            <li class="nav-item" data-target="section9" onclick="scrollToSection('section9')">
+                <span class="nav-num">09</span>团队标准化
+            </li>
+            <li class="nav-item" data-target="section10" onclick="scrollToSection('section10')">
+                <span class="nav-num">10</span>落地路线
+            </li>
+            <li class="nav-item" data-target="section11" onclick="scrollToSection('section11')">
+                <span class="nav-num">11</span>工具资源
+            </li>
+            <li class="nav-item" data-target="section12" onclick="scrollToSection('section12')">
+                <span class="nav-num">12</span>结语
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>小小铭 Makerming</p>
+        </div>
+    </nav>
+
     <!-- Slide 1: 封面 -->
-    <div class="slide grid-bg circuit-pattern flex flex-col justify-center items-center relative">
+    <div id="section1" class="slide grid-bg circuit-pattern flex flex-col justify-center items-center relative">
         <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-pink-900/20"></div>
         <div class="floating relative z-10 text-center">
             <div class="text-6xl mb-4">🚀</div>
@@ -137,12 +269,11 @@
             <p>Developed by: 小小铭 Makerming</p>
             <p>Product Manager</p>
         </div>
-        <div class="slide-number">01 / 12</div>
-        <div class="progress-bar" style="width: 8.33%"></div>
+
     </div>
 
     <!-- Slide 2: 目录 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section2" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-5xl font-bold mb-12 gradient-text">目录 Overview</h2>
         <div class="grid grid-cols-2 gap-8 flex-1">
             <div class="card p-8 rounded-2xl flex items-center gap-6 group cursor-pointer">
@@ -181,12 +312,10 @@
                 </div>
             </div>
         </div>
-        <div class="slide-number">02 / 12</div>
-        <div class="progress-bar" style="width: 16.66%"></div>
     </div>
 
     <!-- Slide 3: 现状痛点 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section3" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-8 flex items-center gap-4">
             <span class="text-5xl">😤</span>
             <span class="gradient-text">硬件产品经理的 PRD 之痛</span>
@@ -239,12 +368,10 @@
             </div>
             <p class="mt-4 text-sm text-gray-400 italic">数据来源：基于硬件 PM 工作流调研估算，平均一份复杂传感器 PRD 需 3-5 天完成初稿</p>
         </div>
-        <div class="slide-number">03 / 12</div>
-        <div class="progress-bar" style="width: 25%"></div>
     </div>
 
     <!-- Slide 4: AI 工具全景图 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section4" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-8 gradient-text">AI 工具全景矩阵</h2>
         <div class="grid grid-cols-4 gap-4 mb-6">
             <div class="card p-5 rounded-xl text-center">
@@ -316,12 +443,10 @@
                 <p class="text-xs text-gray-400">DeepSeek 本地部署 → Perplexity 调研 → Claude 技术方案</p>
             </div>
         </div>
-        <div class="slide-number">04 / 12</div>
-        <div class="progress-bar" style="width: 33.33%"></div>
     </div>
 
     <!-- Slide 5: 提示工程方法论 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section5" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-6 gradient-text">提示工程方法论：结构化 Prompt 框架</h2>
         
         <div class="grid grid-cols-2 gap-8 h-full">
@@ -391,12 +516,10 @@
                 </div>
             </div>
         </div>
-        <div class="slide-number">05 / 12</div>
-        <div class="progress-bar" style="width: 41.66%"></div>
     </div>
 
     <!-- Slide 6: 硬件 PRD 生成工作流 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section6" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-8 gradient-text">四步 AI 工作流：从概念到交付</h2>
         
         <div class="relative flex-1 flex items-center">
@@ -469,12 +592,10 @@
                 <p class="text-sm text-gray-300">AI 负责"Draft 0"（初稿生成）和"Polish"（润色优化），PM 负责"Review"（专业校验）和"Decision"（关键决策）</p>
             </div>
         </div>
-        <div class="slide-number">06 / 12</div>
-        <div class="progress-bar" style="width: 50%"></div>
     </div>
 
     <!-- Slide 7: 实战案例 - 智能温湿度传感器 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section7" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-6 gradient-text">实战案例：智能温湿度传感器 PRD 生成</h2>
         
         <div class="grid grid-cols-5 gap-6 h-full">
@@ -574,12 +695,10 @@
                 </div>
             </div>
         </div>
-        <div class="slide-number">07 / 12</div>
-        <div class="progress-bar" style="width: 58.33%"></div>
     </div>
 
     <!-- Slide 8: 硬件专用技巧 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section8" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-8 gradient-text">硬件 PRD 的 AI 增强技巧</h2>
         
         <div class="grid grid-cols-3 gap-6 mb-6">
@@ -670,12 +789,10 @@ Prompt: "基于 GDPR 第5条，
                 </div>
             </div>
         </div>
-        <div class="slide-number">08 / 12</div>
-        <div class="progress-bar" style="width: 66.66%"></div>
     </div>
 
     <!-- Slide 9: 团队协作与标准化 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section9" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-6 gradient-text">从个人提效到团队标准化</h2>
         
         <div class="flex gap-8 h-full">
@@ -788,12 +905,10 @@ Prompt: "基于 GDPR 第5条，
                 </div>
             </div>
         </div>
-        <div class="slide-number">09 / 12</div>
-        <div class="progress-bar" style="width: 75%"></div>
     </div>
 
     <!-- Slide 10: 落地路线图 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section10" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-8 gradient-text">落地实施路线图</h2>
         
         <div class="relative flex-1">
@@ -859,12 +974,10 @@ Prompt: "基于 GDPR 第5条，
                 <p class="text-xs text-gray-300">建立"AI 初稿 → 专家精修 → 团队评审"的三层质量控制机制</p>
             </div>
         </div>
-        <div class="slide-number">10 / 12</div>
-        <div class="progress-bar" style="width: 83.33%"></div>
     </div>
 
     <!-- Slide 11: 工具推荐与资源 -->
-    <div class="slide grid-bg flex flex-col p-16 relative">
+    <div id="section11" class="slide grid-bg flex flex-col p-16 relative">
         <h2 class="text-4xl font-bold mb-6 gradient-text">推荐工具栈与学习资源</h2>
         
         <div class="grid grid-cols-3 gap-6 mb-6">
@@ -961,12 +1074,10 @@ Prompt: "基于 GDPR 第5条，
                 <p class="text-sm text-gray-300">从明天开始，尝试用 AI 生成现有项目的 PRD 框架，对比传统方式的差异，逐步建立适合自己的提示词库。</p>
             </div>
         </div>
-        <div class="slide-number">11 / 12</div>
-        <div class="progress-bar" style="width: 91.66%"></div>
     </div>
 
     <!-- Slide 12: 结束页 -->
-    <div class="slide grid-bg circuit-pattern flex flex-col justify-center items-center relative">
+    <div id="section12" class="slide grid-bg circuit-pattern flex flex-col justify-center items-center relative">
         <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 via-purple-900/20 to-pink-900/20"></div>
         
         <div class="relative z-10 text-center">
@@ -1000,29 +1111,81 @@ Prompt: "基于 GDPR 第5条，
         <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
             <p class="text-xs text-gray-600">AI 辅助制作 · 2026</p>
         </div>
-        <div class="slide-number">12 / 12</div>
-        <div class="progress-bar" style="width: 100%"></div>
     </div>
 
     <script>
-        // 添加键盘导航
-        let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
-                e.preventDefault();
-                currentSlide = Math.min(currentSlide + 1, slides.length - 1);
-                slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
-            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-                e.preventDefault();
-                currentSlide = Math.max(currentSlide - 1, 0);
-                slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+        const navItems = document.querySelectorAll('.nav-item');
+
+        // 滚动到指定 section
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 更新导航高亮
+        function updateActiveNav() {
+            let currentIndex = 0;
+            const scrollY = window.scrollY + window.innerHeight / 3;
+
+            slides.forEach((slide, index) => {
+                const top = slide.offsetTop;
+                const bottom = top + slide.offsetHeight;
+                if (scrollY >= top && scrollY < bottom) {
+                    currentIndex = index;
+                }
+            });
+
+            navItems.forEach((item, index) => {
+                if (index === currentIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // 滚动监听（节流）
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateActiveNav();
+                    ticking = false;
+                });
+                ticking = true;
             }
         });
 
-        // 打印提示
-        console.log('提示：按方向键或空格键可切换幻灯片，Ctrl+P 可打印为 PDF');
+        // 键盘导航
+        document.addEventListener('keydown', (e) => {
+            let currentIndex = 0;
+            const scrollY = window.scrollY + window.innerHeight / 3;
+            slides.forEach((slide, index) => {
+                const top = slide.offsetTop;
+                const bottom = top + slide.offsetHeight;
+                if (scrollY >= top && scrollY < bottom) {
+                    currentIndex = index;
+                }
+            });
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                const next = Math.min(currentIndex + 1, slides.length - 1);
+                slides[next].scrollIntoView({ behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prev = Math.max(currentIndex - 1, 0);
+                slides[prev].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // 初始化高亮
+        updateActiveNav();
+
+        console.log('提示：点击左侧导航栏可快速跳转，按方向键也可切换栏目');
     </script>
 </body>
 </html>
